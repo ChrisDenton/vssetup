@@ -66,7 +66,7 @@ pub enum Variant {
 impl fmt::Debug for Variant {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Bstr(bstr) => core::write!(f, "{bstr}"),
+            Self::Bstr(bstr) => core::write!(f, "{}", bstr.display()),
             Self::Bool(bool) => core::write!(f, "{bool}"),
             Self::Signed(i64) => core::write!(f, "[int]{i64}"),
             Self::Unsigned(u64) => core::write!(f, "[uint]{u64}"),
@@ -78,7 +78,7 @@ impl fmt::Debug for Variant {
 impl fmt::Display for Variant {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Bstr(bstr) => core::write!(f, "{bstr}"),
+            Self::Bstr(bstr) => core::write!(f, "{}", bstr.display()),
             Self::Bool(bool) => core::write!(f, "{bool}"),
             Self::Signed(i64) => core::write!(f, "{i64}"),
             Self::Unsigned(u64) => core::write!(f, "{u64}"),

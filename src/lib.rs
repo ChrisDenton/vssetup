@@ -16,8 +16,8 @@
 //!     let setup = SetupConfiguration::new()?;
 //!     let instances = setup.EnumAllInstances()?;
 //!     for instance in instances {
-//!         let name = instance.GetDisplayName(0x400)?.to_string();
-//!         println!("{name}");
+//!         let name = instance.GetDisplayName(0x400)?;
+//!         println!("{}", name.display());
 //!     }
 //!     Ok(())
 //! }

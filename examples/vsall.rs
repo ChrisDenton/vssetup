@@ -26,38 +26,35 @@ fn main() -> Result<(), HRESULT> {
         } else {
             println!();
         }
-        println!(
-            "displayName: {}",
-            instance.GetDisplayName(0x400)?.to_string()
-        );
-        println!(
-            "description: {}",
-            instance.GetDescription(0x400)?.to_string()
-        );
-        println!("instanceId: {}", instance.GetInstanceId()?);
+        println!("displayName: {}", instance.GetDisplayName(0x400)?.display());
+        println!("description: {}", instance.GetDescription(0x400)?.display());
+        println!("instanceId: {}", instance.GetInstanceId()?.display());
         println!(
             "installDate: FILETIME({})",
             &instance.GetInstallDate()?.as_u64()
         );
-        println!("installationPath: {}", instance.GetInstallationPath()?);
+        println!(
+            "installationPath: {}",
+            instance.GetInstallationPath()?.display()
+        );
         println!(
             "installationVersion: {}",
-            instance.GetInstallationVersion()?
+            instance.GetInstallationVersion()?.display()
         );
         println!("state: {}", instance.GetState()?);
-        println!("enginePath: {}", instance.GetEnginePath()?);
-        println!("productPath: {}", instance.GetProductPath()?.to_string());
+        println!("enginePath: {}", instance.GetEnginePath()?.display());
+        println!("productPath: {}", instance.GetProductPath()?.display());
         if let Ok(Some(product)) = instance.GetProduct() {
             println!("product: {{");
-            println!("    id: {}", product.GetId()?);
-            println!("    uniqueId: {}", product.GetUniqueId()?);
-            println!("    version: {}", product.GetVersion()?);
-            println!("    type: {}", product.GetType()?);
-            println!("    branch: {}", product.GetBranch()?);
-            println!("    chip: {}", product.GetChip()?);
+            println!("    id: {}", product.GetId()?.display());
+            println!("    uniqueId: {}", product.GetUniqueId()?.display());
+            println!("    version: {}", product.GetVersion()?.display());
+            println!("    type: {}", product.GetType()?.display());
+            println!("    branch: {}", product.GetBranch()?.display());
+            println!("    chip: {}", product.GetChip()?.display());
             println!("    isExtension: {}", product.GetIsExtension()?);
             println!("    isInstalled: {}", product.GetIsInstalled()?);
-            println!("    language: {}", product.GetLanguage()?);
+            println!("    language: {}", product.GetLanguage()?.display());
             println!(
                 "    supportsExtensions: {}",
                 product.GetSupportsExtensions()?
@@ -68,7 +65,7 @@ fn main() -> Result<(), HRESULT> {
             println!("propertyStore: {{");
             for property in properties.GetNames()?.iter() {
                 let value = properties.GetValue(property)?;
-                println!("    {property}: {value}");
+                println!("    {property}: {value}", property = property.display());
             }
             println!("}}");
         }
@@ -76,7 +73,7 @@ fn main() -> Result<(), HRESULT> {
             println!("properties: {{");
             for property in properties.GetNames()?.iter() {
                 let value = properties.GetValue(property)?;
-                println!("    {property}: {value}");
+                println!("    {property}: {value}", property = property.display());
             }
             println!("}}");
         }
@@ -87,7 +84,7 @@ fn main() -> Result<(), HRESULT> {
             if let Ok(Some(properties)) = catalog.GetCatalogInfo() {
                 for property in properties.GetNames()?.iter() {
                     let value = properties.GetValue(property)?;
-                    println!("    {property}: {value}");
+                    println!("    {property}: {value}", property = property.display());
                 }
             }
             println!("}}");
@@ -96,14 +93,14 @@ fn main() -> Result<(), HRESULT> {
             println!("packages: [");
             for package in packages.iter() {
                 println!("    {{");
-                println!("        id: {}", package.GetId()?);
-                println!("        uniqueId: {}", package.GetUniqueId()?);
-                println!("        version: {}", package.GetVersion()?);
-                println!("        type: {}", package.GetType()?);
-                println!("        branch: {}", package.GetBranch()?);
-                println!("        chip: {}", package.GetChip()?);
+                println!("        id: {}", package.GetId()?.display());
+                println!("        uniqueId: {}", package.GetUniqueId()?.display());
+                println!("        version: {}", package.GetVersion()?.display());
+                println!("        type: {}", package.GetType()?.display());
+                println!("        branch: {}", package.GetBranch()?.display());
+                println!("        chip: {}", package.GetChip()?.display());
                 println!("        isExtension: {}", package.GetIsExtension()?);
-                println!("        language: {}", package.GetLanguage()?);
+                println!("        language: {}", package.GetLanguage()?.display());
                 println!("    }}");
             }
             println!("]");
